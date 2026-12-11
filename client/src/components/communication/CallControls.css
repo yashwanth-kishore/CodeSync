@@ -1,0 +1,52 @@
+.call-controls-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  background-color: rgba(18, 21, 28, 0.9);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+
+.control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+.control-btn:hover {
+  background-color: var(--border);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.control-btn.inactive {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--danger);
+}
+
+.control-btn.inactive:hover {
+  background-color: rgba(239, 68, 68, 0.3);
+}
+
+.hangup-btn {
+  background-color: var(--danger);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.hangup-btn:hover {
+  background-color: #ef4444;
+}

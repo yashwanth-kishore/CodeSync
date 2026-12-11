@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  avatar    String?
+  color     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  visibility  String   @default("private")
+  roomCode    String?  @unique
+  ownerId     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([ownerId])
+}
+
+model Document {
+  id        String   @id @default(cuid())
+  projectId String
+  path      String
+  name      String
+  content   String   @default("")
+  language  String   @default("plaintext")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([projectId, path])
+  @@index([projectId])
+}
+
+model Comment {
+  id         String   @id @default(cuid())
+  projectId  String
+  filePath   String
+  lineNumber Int
+  content    String
+  authorId   String
+  authorName String
+  resolved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([projectId, filePath])
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  projectId  String
+  userId     String
+  userName   String
+  userColor  String?
+  userAvatar String?
+  text       String
+  timestamp  String?
+  createdAt  DateTime @default(now())
+
+  @@index([projectId])
+}

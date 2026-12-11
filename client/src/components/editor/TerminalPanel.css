@@ -1,0 +1,107 @@
+.terminal-panel {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border);
+  height: 250px;
+  min-height: 100px;
+  max-height: 80vh;
+  z-index: 10;
+  position: relative;
+}
+
+.terminal-panel.expanded {
+  height: 60vh !important;
+}
+
+.terminal-resizer {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  cursor: row-resize;
+  z-index: 20;
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.terminal-resizer:hover,
+.terminal-resizer:active {
+  background-color: var(--accent);
+}
+
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 35px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1rem;
+}
+
+.terminal-tabs {
+  display: flex;
+  gap: 1rem;
+}
+
+.terminal-tab {
+  font-size: 0.75rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  cursor: pointer;
+  position: relative;
+  height: 35px;
+  display: flex;
+  align-items: center;
+}
+
+.terminal-tab.active {
+  color: var(--text-primary);
+}
+
+.terminal-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+.terminal-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.terminal-actions button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.terminal-actions button:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.terminal-body {
+  flex: 1;
+  padding: 0.5rem;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+/* Override xterm.js defaults */
+.terminal-body .xterm-viewport {
+  background-color: transparent !important;
+}

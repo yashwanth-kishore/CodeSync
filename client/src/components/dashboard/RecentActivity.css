@@ -1,0 +1,104 @@
+.recent-activity-panel {
+  padding: 1.5rem;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel-header h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.activity-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.no-activity {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.activity-item {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.icon-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.activity-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  padding: 6px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border);
+  z-index: 2;
+}
+
+.edit-icon {
+  color: var(--accent-light);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.join-icon {
+  color: var(--success);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.commit-icon {
+  color: var(--warning);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.timeline-connector {
+  width: 2px;
+  flex: 1;
+  background-color: var(--border);
+  margin: 2px 0;
+}
+
+.activity-item:last-child .timeline-connector {
+  display: none;
+}
+
+.content-column {
+  padding-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.activity-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.activity-user {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.activity-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}

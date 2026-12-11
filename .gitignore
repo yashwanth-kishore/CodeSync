@@ -1,0 +1,86 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+**/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Build outputs
+build/
+**/build/
+dist/
+**/dist/
+client/dist/
+server/dist/
+
+# Test & coverage
+coverage/
+**/coverage/
+.nyc_output/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# User uploads
+uploads/
+**/uploads/
+
+# Docker volumes & persisted DB data
+volumes/
+docker-volumes/
+docker-data/
+pgdata/
+postgres-data/
+*.sql.gz
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# IDE & editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.local
+
+# Generated runtime & cache files
+pids/
+*.pid
+*.seed
+*.pid.lock
+.cache/
+.vite/
+.eslintcache
+.tsbuildinfo
+*.tsbuildinfo
+prisma/*.db
+prisma/*.db-journal
